@@ -1,0 +1,19 @@
+{
+  "name": "Погода",
+  "short_name": "Погода",
+  "description": "Погода в городах всего мира",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102d58",
+  "theme_color": "#102d58",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

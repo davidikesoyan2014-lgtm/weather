@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Погода</title>
+
+<meta name="theme-color" content="#102d58">
+<meta name="description" content="Удобное приложение для просмотра погоды в городах всего мира.">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 
 <style>
 * { box-sizing: border-box; }
@@ -230,6 +238,7 @@ async function getWeatherData(place) {
  const url="https://api.open-meteo.com/v1/forecast?latitude="+
  place.latitude+"&longitude="+place.longitude+
  "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto";
+
  const response=await fetch(url);
 
  if(!response.ok) {
@@ -486,6 +495,15 @@ function renderFavorites() {
 
 renderFavorites();
 
+// Регистрация Service Worker для установки PWA
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", function() {
+  navigator.serviceWorker.register("./sw.js")
+   .catch(function(error) {
+    console.error("Ошибка регистрации Service Worker:", error);
+   });
+ });
+}
 </script>
 </body>
 </html>
